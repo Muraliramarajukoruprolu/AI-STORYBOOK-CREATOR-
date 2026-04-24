@@ -1,0 +1,51 @@
+import re
+
+def generate_story(prompt):
+
+    instruction = f"""
+Write a children's story.
+
+Requirements:
+- 3 to 5 paragraphs
+- Clear beginning, middle and ending
+- Around 180-220 words
+- Finish with a moral
+
+Story idea: {prompt}
+
+Story:
+"""
+
+    inputs = tokenizer(
+        instruction,
+        return_tensors="pt",
+        truncation=True,
+        max_length=256
+    ).to(DEVICE)
+
+    with torch.no_grad():
+
+        output = model.generate(
+            **inputs,
+            max_new_tokens=450,
+            temperature=0.85,
+            top_p=0.9,
+            do_sample=True,
+            repetition_penalty=1.15,
+            pad_token_id=tokenizer.eos_token_id
+        )
+
+    text = tokenizer.decode(output[0], skip_special_tokens=True)
+
+    story = text.split("Story:")[-1].strip()
+
+    # Remove incomplete last sentence if broken
+    sentences = re.split(r'(?<=[.!?]) +', story)
+    if len(sentences) > 5:
+        story = " ".join(sentences[:-1])
+
+    # Ensure moral exists
+    if "moral:" not in story.lower():
+        story += "\n\nMoral: Intelligence and courage help overcome difficulties."
+
+    return story

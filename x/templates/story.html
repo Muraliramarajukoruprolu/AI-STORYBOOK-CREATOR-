@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generated Story</title>
+    <style>
+        body {
+            background: #fafafa;
+            font-family: Georgia, serif;
+            padding: 40px;
+        }
+        .container {
+            background: white;
+            max-width: 900px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        pre {
+            white-space: pre-wrap;
+            line-height: 1.7;
+            font-size: 18px;
+        }
+        .images {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .images img {
+            width: 100%;
+            max-width: 420px;
+            margin: 12px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        button {
+            padding: 10px 18px;
+            font-size: 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .actions {
+            margin-top: 25px;
+        }
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>📖 Generated Story</h2>
+
+    <!-- STORY TEXT -->
+    <pre>{{ story }}</pre>
+
+    <!-- ACTION BUTTONS -->
+    <div class="actions">
+        <form method="POST" action="/generate_images" style="display:inline;">
+            <button type="submit">🎨 Generate Images</button>
+        </form>
+
+        <a href="/download" style="margin-left:15px;">
+            <button type="button">📄 Download PDF</button>
+        </a>
+    </div>
+
+    <!-- GENERATED IMAGES -->
+    {% if images %}
+    <div class="images">
+        <h3>🎨 Story Illustrations</h3>
+        {% for img in images %}
+            <img src="{{ url_for('static', filename='images/' + img) }}" alt="Story Image">
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+</body>
+</html>
